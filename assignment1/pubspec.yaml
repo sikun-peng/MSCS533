@@ -1,0 +1,19 @@
+name: universal_converter
+description: A Flutter app for converting between metric and imperial units with a clean, guided UI.
+version: 1.0.0+1
+publish_to: "none"
+
+environment:
+  sdk: ">=3.2.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.2
+
+flutter:
+  uses-material-design: true
