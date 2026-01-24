@@ -1,0 +1,1 @@
+-v --force --timestamp=none --sign - /Users/sikunpeng/sikun/MSCS533/final_project/LocationTracker/bin/Debug/net8.0-ios/iossimulator-arm64/LocationTracker.app/libmono-component-diagnostics_tracing.dylib

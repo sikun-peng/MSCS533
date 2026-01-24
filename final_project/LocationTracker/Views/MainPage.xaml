@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="LocationTracker.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:maps="clr-namespace:Microsoft.Maui.Controls.Maps;assembly=Microsoft.Maui.Controls.Maps"
+    BackgroundColor="White">
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="0" Padding="0">
+        <!-- Header -->
+        <Grid BackgroundColor="{StaticResource Primary}" Padding="16" RowDefinitions="Auto,Auto" Grid.Row="0">
+            <Label Text="MainView" TextColor="White" FontSize="20" FontAttributes="Bold" />
+            <Label Text="{Binding Status}" TextColor="White" Grid.Row="1" />
+        </Grid>
+
+        <!-- Map -->
+        <maps:Map x:Name="MainMap"
+                  Grid.Row="1"
+                  MapType="Street"
+                  IsShowingUser="True"
+                  VerticalOptions="FillAndExpand"
+                  HorizontalOptions="FillAndExpand" />
+
+        <!-- Controls -->
+        <Grid Grid.Row="2"
+              BackgroundColor="{StaticResource Background}"
+              Padding="12,8"
+              ColumnDefinitions="*,*,*,*,*"
+              RowDefinitions="Auto,Auto"
+              HeightRequest="140">
+            <Label Grid.ColumnSpan="5"
+                   Margin="0,0,0,8"
+                   Text="{Binding TotalDistanceKm, StringFormat='Distance: {0:F2} km'}"
+                   FontAttributes="Bold" />
+            <Button Text="Start" Grid.Row="1" Command="{Binding StartCommand}" Clicked="OnStartClicked" />
+            <Button Text="Stop" Grid.Row="1" Grid.Column="1" Command="{Binding StopCommand}" Clicked="OnStopClicked" />
+            <Button Text="Refresh" Grid.Row="1" Grid.Column="2" Command="{Binding RefreshCommand}" Clicked="OnRefreshClicked" />
+            <Button Text="Demo" Grid.Row="1" Grid.Column="3" Command="{Binding SeedCommand}" Clicked="OnDemoClicked" BackgroundColor="#2E8B57" />
+            <Button Text="Clear" Grid.Row="1" Grid.Column="4" Command="{Binding ClearCommand}" Clicked="OnClearClicked" BackgroundColor="{StaticResource Accent}" />
+        </Grid>
+    </Grid>
+</ContentPage>
